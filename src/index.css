@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LV ATFIH - Premium Shoe Store POS Design System */
+/* Bold Black & Orange Theme with Arabic RTL Support */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 0%;
+    --foreground: 30 100% 50%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    /* Primary: Vibrant Orange */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Secondary: Pure White */
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 0%;
+
+    /* Muted: Dark Gray */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent: Orange Glow */
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 25 95% 53%;
+
+    --radius: 1.5rem;
+
+    /* AI/Special Colors */
+    --ai-primary: 270 70% 50%;
+    --ai-secondary: 270 50% 30%;
+    --ai-foreground: 270 100% 80%;
+
+    /* Sidebar Colors */
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 25 95% 53%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 25 95% 53%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 25 95% 53%;
+
+    /* Custom Shadows */
+    --shadow-glow: 0 0 30px hsl(25 95% 53% / 0.3);
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 30 100% 50%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 25 95% 53%;
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 25 95% 53%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 25 95% 53%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Arabic RTL Support */
+  [dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+  }
+}
+
+@layer components {
+  /* Premium Button Styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-black rounded-2xl 
+           border-2 border-primary hover:bg-background hover:text-primary 
+           transition-all duration-300 uppercase italic;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-black rounded-2xl 
+           border-2 border-secondary hover:bg-primary hover:border-primary 
+           transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-primary font-black rounded-2xl 
+           border-2 border-primary/30 hover:bg-primary hover:text-background 
+           transition-all duration-300;
+  }
+
+  .btn-ai {
+    @apply bg-[hsl(var(--ai-secondary))] text-[hsl(var(--ai-foreground))] font-bold rounded-2xl 
+           border border-[hsl(var(--ai-primary)/0.5)] hover:bg-[hsl(var(--ai-primary)/0.3)] 
+           transition-all duration-300;
+  }
+
+  /* Card Styles */
+  .card-product {
+    @apply bg-card p-2 rounded-[2.5rem] border-4 border-transparent 
+           hover:border-primary transition-all duration-300 cursor-pointer 
+           shadow-xl hover:-translate-y-2;
+  }
+
+  .card-admin {
+    @apply bg-card p-6 rounded-3xl border-4 border-primary shadow-2xl;
+  }
+
+  /* Input Styles */
+  .input-dark {
+    @apply bg-background text-primary p-4 rounded-2xl font-bold outline-none 
+           border-2 border-transparent focus:border-primary transition-all 
+           placeholder:text-primary/30;
+  }
+
+  .input-light {
+    @apply bg-muted text-foreground p-4 rounded-2xl font-bold outline-none 
+           border-2 border-transparent focus:border-primary transition-all;
+  }
+
+  /* AI Component Styles */
+  .ai-suggestion-box {
+    @apply bg-[hsl(var(--ai-secondary)/0.4)] p-4 rounded-xl 
+           border border-[hsl(var(--ai-primary)/0.5)] text-secondary text-sm;
+  }
+
+  .ai-analysis-box {
+    @apply bg-[hsl(var(--ai-secondary)/0.3)] border-2 border-[hsl(var(--ai-primary))] 
+           p-6 rounded-3xl text-secondary;
+  }
+
+  /* Receipt/Print Styles */
+  .receipt-card {
+    @apply bg-card rounded-[4rem] p-12 border-8 border-primary text-card-foreground shadow-2xl;
+  }
+
+  /* Tab Styles */
+  .tab-button {
+    @apply px-6 py-3 rounded-xl font-black transition-all;
+  }
+
+  .tab-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .tab-inactive {
+    @apply bg-secondary text-secondary-foreground hover:bg-primary/10;
+  }
+
+  /* Category Pills */
+  .category-pill {
+    @apply px-10 py-4 rounded-2xl font-black transition-all border-4;
+  }
+
+  .category-active {
+    @apply bg-primary text-primary-foreground border-primary shadow-xl scale-105;
+  }
+
+  .category-inactive {
+    @apply bg-secondary text-secondary-foreground border-secondary hover:bg-primary;
+  }
+
+  /* Cart Item */
+  .cart-item {
+    @apply flex items-center gap-4 bg-card p-4 rounded-[2rem] 
+           border-2 border-transparent hover:border-primary transition-all shadow-lg;
+  }
+
+  /* Quantity Control */
+  .qty-control {
+    @apply flex items-center bg-background rounded-2xl p-1 shadow-inner border border-border;
+  }
+
+  /* Table Styles */
+  .table-header {
+    @apply bg-background text-primary text-xs font-black;
+  }
+
+  .table-row {
+    @apply hover:bg-primary/5 transition-colors;
+  }
+}
+
+@layer utilities {
+  /* Custom Scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Print Styles */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    .print-receipt,
+    .print-receipt * {
+      visibility: visible;
+    }
+    .print-receipt {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: white;
+    }
+    button {
+      display: none !important;
+    }
+  }
+
+  /* Animation Utilities */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-zoom-in {
+    animation: zoomIn 0.3s ease-out;
+  }
+
+  @keyframes zoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
